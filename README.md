@@ -4,7 +4,7 @@
 
 This project focuses on cybersecurity threat hunting and attack pattern analysis using cybersecurity log data.
 
-The project uses Python and Pandas to collect, process, normalize and analyze cybersecurity logs.
+The project uses Python and Pandas to collect, process, normalize and analyze cybersecurity logs, engineer event frequency features, and validate the processed data.
 
 ## Dataset
 
@@ -16,7 +16,9 @@ The project uses Python and Pandas to collect, process, normalize and analyze cy
 
 **Dataset Link:** https://www.kaggle.com/dsv/10211131
 
-The dataset contains 10,000 synthetic cybersecurity log records.
+**Dataset File:** `advanced_cybersecurity_data.csv`
+
+The dataset contains 10,000 synthetic cybersecurity log records representing HTTP requests and related activities.
 
 ## Technologies Used
 
@@ -29,8 +31,8 @@ The dataset contains 10,000 synthetic cybersecurity log records.
 
 | File | Description |
 |---|---|
-| Threat_Hunting.ipynb | Python implementation and practical work |
-| Threat_Hunting_Project_Documentation.pdf | Project documentation |
+| `Threat_Hunting.ipynb` | Python implementation and practical work for Weeks 01–03 |
+| `Threat_Hunting_Project_Documentation.pdf` | Complete project documentation for Weeks 01–03 |
 
 ## Work Completed
 
@@ -38,8 +40,9 @@ The dataset contains 10,000 synthetic cybersecurity log records.
 
 - Collected the public synthetic cybersecurity dataset.
 - Identified event fields and existing anomaly labels.
-- Defined investigation scenarios.
-- Reserved independent session groups for evaluation.
+- Defined cybersecurity investigation scenarios.
+- Reserved independent session groups for evaluation using Session_ID.
+- Verified that no sessions overlapped between the evaluation and remaining groups.
 
 ### Week 02 — Log Parsing and Normalization
 
@@ -50,12 +53,24 @@ The dataset contains 10,000 synthetic cybersecurity log records.
 - Implemented malformed-record quarantine.
 - Verified sample conversions.
 
+### Week 03 — Event Frequency and Time-Window Aggregates
+
+- Prepared and sorted validated event records by host and timestamp.
+- Built host-level rolling event counts.
+- Compared 5-minute, 15-minute and 30-minute time windows.
+- Calculated inter-event intervals in seconds.
+- Audited exact duplicate records and repeated events.
+- Checked for missing timestamps.
+- Completed feature validation.
+
 ## Dataset Limitation
 
-The dataset contains simulated cybersecurity records. Its anomaly labels do not represent verified real-world cyberattacks.
+The dataset contains simulated cybersecurity records. Its anomaly labels represent synthetic anomalies and do not indicate verified real-world cyberattacks.
+
+IP addresses are used as available host identifiers and do not necessarily represent permanent physical devices.
 
 ## Author
 
-Deep Audich
+**Deep Audich**
 
 MCA — Silver Oak University
